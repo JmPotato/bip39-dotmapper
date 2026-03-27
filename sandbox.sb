@@ -1,0 +1,10 @@
+;; macOS sandbox profile — deny ALL network access at kernel level.
+;; Used by `make run` to execute dotmap inside a sandboxed environment.
+
+(version 1)
+
+;; Start by allowing everything, then selectively deny network
+(allow default)
+
+;; DENY all network operations — no TCP, UDP, DNS, nothing
+(deny network*)
